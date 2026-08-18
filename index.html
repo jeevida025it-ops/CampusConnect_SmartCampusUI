@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect - Smart Campus</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginPage" class="login-page">
+  <div class="login-card">
+    <div class="college-logo"><i class="fa-solid fa-building-columns"></i></div>
+    <h1>CampusConnect</h1>
+    <p class="tagline">Your Campus, One Smart App</p>
+    <div class="input-group"><i class="fa-solid fa-id-card"></i><input id="registerNo" type="text" placeholder="Register Number"></div>
+    <div class="input-group"><i class="fa-solid fa-lock"></i><input id="password" type="password" placeholder="Password"></div>
+    <button class="primary-btn" onclick="login()">Login</button>
+    <p class="forgot">Forgot Password?</p>
+    <p id="loginMessage" class="login-message"></p>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-building-columns"></i></div>
+      <div><h2>CampusConnect</h2><span>Smart Campus</span></div>
+    </div>
+    <nav>
+      <button class="nav-item active" onclick="showPage('home',this)"><i class="fa-solid fa-house"></i><span>Home</span></button>
+      <button class="nav-item" onclick="showPage('academic',this)"><i class="fa-solid fa-book-open"></i><span>Academic</span></button>
+      <button class="nav-item" onclick="showPage('services',this)"><i class="fa-solid fa-building"></i><span>Campus Services</span></button>
+      <button class="nav-item" onclick="showPage('notifications',this)"><i class="fa-solid fa-bell"></i><span>Notifications</span><b class="notification-count">3</b></button>
+      <button class="nav-item" onclick="showPage('profile',this)"><i class="fa-solid fa-user"></i><span>Profile</span></button>
+      <button class="nav-item" onclick="showPage('help',this)"><i class="fa-solid fa-circle-question"></i><span>Help & Emergency</span></button>
+    </nav>
+    <div class="sidebar-bottom"><button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="mobile-header">
+      <div class="brand"><div class="brand-icon"><i class="fa-solid fa-building-columns"></i></div><h2>CampusConnect</h2></div>
+      <button onclick="toggleSidebar()" class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+    </header>
+
+    <section id="home" class="page active-page">
+      <div class="top-header">
+        <div><p class="small-text">Good Morning 👋</p><h1>Welcome, Student!</h1><p>Here's what's happening on your campus today.</p></div>
+        <button class="profile-mini" onclick="showPage('profile')"><i class="fa-solid fa-user"></i></button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon attendance"><i class="fa-solid fa-chart-pie"></i></div><div><p>Attendance</p><h2>87%</h2></div></div>
+        <div class="stat-card"><div class="stat-icon marks"><i class="fa-solid fa-award"></i></div><div><p>Average Marks</p><h2>82%</h2></div></div>
+        <div class="stat-card"><div class="stat-icon assignments"><i class="fa-solid fa-file-lines"></i></div><div><p>Assignments</p><h2>4</h2></div></div>
+        <div class="stat-card"><div class="stat-icon events"><i class="fa-solid fa-calendar-days"></i></div><div><p>Upcoming Events</p><h2>3</h2></div></div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="panel">
+          <div class="panel-header"><div><h2>Today's Timetable</h2><p>Monday, August 17</p></div><i class="fa-solid fa-clock"></i></div>
+          <div class="schedule">
+            <div class="schedule-item"><div class="time">09:00</div><div class="class-info"><h3>Data Structures</h3><p>Room 204 • Dr. Kumar</p></div><span class="status ongoing">Now</span></div>
+            <div class="schedule-item"><div class="time">10:30</div><div class="class-info"><h3>Database Management</h3><p>Lab 2 • Ms. Priya</p></div><span class="status">Next</span></div>
+            <div class="schedule-item"><div class="time">01:30</div><div class="class-info"><h3>Computer Networks</h3><p>Room 305 • Mr. Arun</p></div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><div><h2>Quick Services</h2><p>Access campus services</p></div><i class="fa-solid fa-bolt"></i></div>
+          <div class="quick-grid">
+            <button onclick="showPage('academic')"><i class="fa-solid fa-book"></i><span>Academics</span></button>
+            <button onclick="showPage('services')"><i class="fa-solid fa-bus"></i><span>Transport</span></button>
+            <button onclick="showPage('services')"><i class="fa-solid fa-map-location-dot"></i><span>Campus Map</span></button>
+            <button onclick="showPage('services')"><i class="fa-solid fa-book-open-reader"></i><span>Library</span></button>
+            <button onclick="openChat()"><i class="fa-solid fa-robot"></i><span>AI Assistant</span></button>
+            <button onclick="showPage('help')"><i class="fa-solid fa-phone"></i><span>Help</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel announcements">
+        <div class="panel-header"><div><h2>Latest Announcements</h2><p>Stay updated with campus news</p></div><button onclick="showPage('notifications')" class="view-all">View All</button></div>
+        <div class="announcement-list">
+          <div class="announcement"><div class="announcement-icon"><i class="fa-solid fa-bullhorn"></i></div><div><h3>Internal Assessment Schedule Released</h3><p>The upcoming internal assessment timetable is now available.</p><small>2 hours ago</small></div></div>
+          <div class="announcement"><div class="announcement-icon"><i class="fa-solid fa-calendar"></i></div><div><h3>Technical Symposium Registration</h3><p>Registration is open for the upcoming technical symposium.</p><small>Yesterday</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="academic" class="page">
+      <div class="page-title"><h1>Academic</h1><p>Manage your academic information</p></div>
+      <div class="feature-grid">
+        <div class="feature-card"><i class="fa-solid fa-chart-pie"></i><h3>Attendance</h3><p>Current attendance: <strong>87%</strong></p><div class="progress"><div style="width:87%"></div></div><button>View Details</button></div>
+        <div class="feature-card"><i class="fa-solid fa-star"></i><h3>Internal Marks</h3><p>Average score: <strong>82%</strong></p><button>View Marks</button></div>
+        <div class="feature-card"><i class="fa-solid fa-calendar-days"></i><h3>Timetable</h3><p>View your weekly class schedule.</p><button>View Timetable</button></div>
+        <div class="feature-card"><i class="fa-solid fa-file-lines"></i><h3>Assignments</h3><p>4 assignments are currently active.</p><button>View Assignments</button></div>
+        <div class="feature-card"><i class="fa-solid fa-pen-to-square"></i><h3>Examinations</h3><p>Check upcoming examination schedules.</p><button>View Exams</button></div>
+      </div>
+    </section>
+
+    <section id="services" class="page">
+      <div class="page-title"><h1>Campus Services</h1><p>Everything you need around campus</p></div>
+      <div class="service-grid">
+        <div class="service-card"><i class="fa-solid fa-book-open-reader"></i><h3>Smart Library</h3><p>Search books and check availability.</p><button onclick="serviceAlert('Library')">Explore</button></div>
+        <div class="service-card"><i class="fa-solid fa-bus"></i><h3>Bus Tracking</h3><p>Check college bus routes and timings.</p><button onclick="serviceAlert('Bus Tracking')">Track Bus</button></div>
+        <div class="service-card"><i class="fa-solid fa-map-location-dot"></i><h3>Smart Campus Map</h3><p>Find classrooms, labs and facilities.</p><button onclick="serviceAlert('Campus Map')">Open Map</button></div>
+        <div class="service-card"><i class="fa-solid fa-utensils"></i><h3>Canteen</h3><p>View today's menu and facilities.</p><button onclick="serviceAlert('Canteen')">View Menu</button></div>
+        <div class="service-card"><i class="fa-solid fa-comment-dots"></i><h3>Feedback</h3><p>Submit suggestions or complaints.</p><button onclick="serviceAlert('Feedback')">Submit</button></div>
+        <div class="service-card smart-card"><div class="smart-badge">SMART</div><i class="fa-solid fa-robot"></i><h3>AI Campus Assistant</h3><p>Get quick answers about campus services.</p><button onclick="openChat()">Ask AI</button></div>
+      </div>
+    </section>
+
+    <section id="notifications" class="page">
+      <div class="page-title"><h1>Notifications</h1><p>Important campus updates</p></div>
+      <div class="notification-list">
+        <div class="notification-card unread"><div class="notification-icon"><i class="fa-solid fa-file-lines"></i></div><div><h3>Internal Assessment Schedule</h3><p>Internal assessment schedule has been published.</p><small>Today • 10:20 AM</small></div><span class="dot"></span></div>
+        <div class="notification-card"><div class="notification-icon"><i class="fa-solid fa-briefcase"></i></div><div><h3>Placement Opportunity</h3><p>A new placement opportunity is available for students.</p><small>Yesterday</small></div></div>
+        <div class="notification-card"><div class="notification-icon"><i class="fa-solid fa-calendar-check"></i></div><div><h3>Technical Symposium</h3><p>Registration deadline is approaching.</p><small>2 days ago</small></div></div>
+      </div>
+    </section>
+
+    <section id="profile" class="page">
+      <div class="page-title"><h1>Student Profile</h1><p>Your personal academic information</p></div>
+      <div class="profile-card">
+        <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
+        <h2>Student Profile</h2><p>Smart Campus User</p>
+        <div class="profile-details">
+          <div><span>Register Number</span><strong>23CSE101</strong></div>
+          <div><span>Department</span><strong>Computer Science & Engineering</strong></div>
+          <div><span>Year</span><strong>II Year</strong></div>
+          <div><span>Email</span><strong>student@college.edu</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="help" class="page">
+      <div class="page-title"><h1>Help & Emergency</h1><p>Get assistance whenever you need it</p></div>
+      <div class="help-grid">
+        <div class="help-card emergency"><i class="fa-solid fa-shield-halved"></i><h3>Campus Security</h3><p>Contact campus security for immediate assistance.</p><button onclick="contactAlert('Campus Security')">Contact</button></div>
+        <div class="help-card"><i class="fa-solid fa-building"></i><h3>College Office</h3><p>Contact the administrative office.</p><button onclick="contactAlert('College Office')">Contact</button></div>
+        <div class="help-card"><i class="fa-solid fa-headset"></i><h3>Technical Support</h3><p>Get help with technical issues.</p><button onclick="contactAlert('Technical Support')">Contact</button></div>
+        <div class="help-card"><i class="fa-solid fa-circle-question"></i><h3>FAQ</h3><p>Find answers to common questions.</p><button onclick="serviceAlert('FAQ')">View FAQ</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="chatBox" class="chat-box">
+  <div class="chat-header"><div><strong>AI Campus Assistant</strong><small>Smart Campus Support</small></div><button onclick="closeChat()"><i class="fa-solid fa-xmark"></i></button></div>
+  <div id="chatMessages" class="chat-messages"><div class="bot-message">Hi! 👋 I'm your Campus Assistant. How can I help you?</div></div>
+  <div class="chat-input"><input id="chatInput" type="text" placeholder="Ask something..." onkeydown="handleChat(event)"><button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
